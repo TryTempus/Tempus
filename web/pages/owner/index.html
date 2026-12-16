@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Owner · Tempus</title>
+<meta name="description" content="Owner page">
+<meta property="og:title" content="Owner · Tempus">
+<meta property="og:description" content="Owner page">
+<meta property="og:image" content="/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0b0d">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/img/favicon-180.png">
+<link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<meta name="robots" content="noindex,nofollow">
+</head>
+<body>
+<div class="wrap">
+<!--HEADER-->
+<main class="app" style="justify-content:center"><div style="max-width:760px;width:100%;display:grid;gap:16px">
+<div><div class="kk m">Owner page · not linked anywhere</div><h1 class="s" style="font-size:64px;margin:8px 0">Owner</h1><p class="mute">Everything here is signed by your wallet. This page never sees a key.</p></div>
+<div class="pn" style="max-width:none"><h2 style="font-size:28px">1 · Connect</h2><button class="btn b1" type="button" data-connect>Connect wallet</button><p class="status" data-s0></p><p class="mute small" data-who></p></div>
+<div class="pn" style="max-width:none" data-deploy hidden><h2 style="font-size:28px">2 · Deploy Tempus</h2>
+<p>Three signatures: the Tempus contract (your wallet as owner, ETH and USDG accepted), the staking contract, and pointing Tempus's fees at the stakers.</p>
+<button class="btn b1" type="button" data-go-deploy>Deploy</button><p class="status" data-s1></p>
+<div data-code hidden><p>Done. On your server run <code class="m">bash tempus-launch.sh</code> followed by this code:</p><p><code class="m" data-codev style="word-break:break-all;color:var(--gold)"></code></p><button class="btn sm b2" type="button" data-copycode>Copy</button></div></div>
+<div class="pn" style="max-width:none" data-token hidden><h2 style="font-size:28px">3 · Turn on staking</h2>
+<p data-tokenstate>Launch TEMPUS on ponsfamily.com the normal way, with your creator fee going to your own wallet. Then paste its contract address here. This can be set once.</p>
+<label class="lab" style="display:block;margin-bottom:8px">TEMPUS contract address<input name="tok" placeholder="0x…" style="margin-top:8px"></label>
+<button class="btn b1" type="button" data-go-token>Turn on staking</button><p class="status" data-s2></p></div>
+<div class="pn" style="max-width:none" data-admin hidden><h2 style="font-size:28px">Settings</h2>
+<dl class="kv" data-state></dl>
+<div class="row"><button class="btn sm b2" type="button" data-pause>Pause new listings</button><button class="btn sm b2" type="button" data-sweep>Send fees to stakers now</button></div>
+<div class="two" style="margin-top:16px"><label class="lab">Fee in basis points (200 = 2%, at most 300)<input name="fee" style="margin-top:8px"></label><div style="align-self:end"><button class="btn sm b1" type="button" data-fee>Save fee</button></div></div>
+<div class="lab" style="margin:18px 0 8px">Keeper</div><p class="mute small" data-keeper>The keeper ends holds after their deadline and sends fees to stakers. It holds nobody's money.</p>
+<div class="two"><label class="lab">Send the keeper (ETH)<input name="fund" value="0.005" style="margin-top:8px"></label><div style="align-self:end"><button class="btn sm b2" type="button" data-fund>Send</button></div></div>
+<div class="two" style="margin-top:16px"><label class="lab">Allow another payment token<input name="ptok" placeholder="0x…" style="margin-top:8px"></label><div style="align-self:end"><button class="btn sm b2" type="button" data-allow>Allow</button></div></div>
+<div class="two" style="margin-top:16px"><label class="lab">Send fees somewhere else<input name="sink" placeholder="0x…" style="margin-top:8px"></label><div style="align-self:end"><button class="btn sm b2" type="button" data-sink>Change</button></div></div>
+<div class="two" style="margin-top:16px"><label class="lab">Hand ownership to (they must accept)<input name="nown" placeholder="0x…" style="margin-top:8px"></label><div style="align-self:end"><button class="btn sm b2" type="button" data-own>Propose</button></div></div>
+<p class="status" data-s3></p></div>
+</div></main>
+</div>
+<script type="module" src="/js/owner.js"></script>
+</body>
+</html>

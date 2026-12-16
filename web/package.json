@@ -1,0 +1,2 @@
+{ "private": true, "type": "module", "scripts": { "build": "node build.mjs" },
+  "devDependencies": { "esbuild": "0.25.0", "ethers": "6.17.0", "three": "0.160.0" } }

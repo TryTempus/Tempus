@@ -1,0 +1,4 @@
+{ "name": "tempus", "private": true, "type": "module", "engines": { "node": ">=22" },
+  "dependencies": { "ethers": "6.17.0" },
+  "devDependencies": { "playwright": "1.49.0" },
+  "scripts": { "start": "node server/app.js", "test": "node --test --test-concurrency=1 test/server.test.mjs", "test:site": "node --test --test-concurrency=1 test/site.e2e.test.mjs" } }

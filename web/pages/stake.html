@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stake · Tempus</title>
+<meta name="description" content="Layaway for tokens and NFTs on Robinhood Chain. A deposit locks the price; pay the rest over up to 180 days; walk away any time and get back everything except the deposit.">
+<meta property="og:title" content="Stake · Tempus">
+<meta property="og:description" content="Layaway for tokens and NFTs on Robinhood Chain. A deposit locks the price; pay the rest over up to 180 days; walk away any time and get back everything except the deposit.">
+<meta property="og:image" content="/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0b0d">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/img/favicon-180.png">
+<link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="wrap">
+<!--HEADER-->
+<main class="app"><div class="pn">
+<div class="kk m">Stakers</div>
+<h1>Stake TEMPUS, earn the fees</h1>
+<p>Every completed layaway and every kept deposit pays a 2% fee. All of it goes to TEMPUS stakers, in ETH and USDG, split by how much each person stakes and for how long.</p>
+<p class="mute" id="state">Loading…</p>
+<div class="grid4">
+<div><span>Total staked</span><b id="total">–</b></div>
+<div><span>Fees on the way</span><b id="waiting" style="font-size:15px">–</b><small>collected, not yet sent to stakers</small></div>
+<div><span>In your wallet</span><b id="bal">–</b></div>
+<div><span>You've staked</span><b id="mine">–</b></div>
+</div>
+<div class="grid2" style="grid-template-columns:1fr"><div><span>Yours to claim</span><b id="earn">–</b></div></div>
+<button class="btn b1 wide" id="cn" type="button">Connect wallet</button>
+<div id="acts" hidden>
+<label class="lab" for="amt" style="display:block;margin:6px 0 8px">Amount</label>
+<div class="inrow"><input id="amt" inputmode="decimal" placeholder="1000"><span>TEMPUS</span></div>
+<div class="row" style="margin-top:10px"><button class="btn b1" id="stake" type="button">Stake</button><button class="btn b2" id="unstake" type="button">Unstake</button><button class="btn b2" id="claim" type="button">Claim fees</button></div>
+</div>
+<p class="status" id="msg" role="status"></p>
+<p class="mute small">No lock-up: unstake any time. Fees are not a promise of any return; they depend entirely on how many layaways complete.</p>
+</div></main>
+<!--FOOTER-->
+</div>
+<script type="module" src="/js/stake.js"></script>
+</body>
+</html>

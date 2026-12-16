@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tempus · Layaway for anything on Robinhood Chain</title>
+<meta name="description" content="Layaway for tokens and NFTs on Robinhood Chain. A deposit locks the price; pay the rest over up to 180 days; walk away any time and get back everything except the deposit.">
+<meta property="og:title" content="Tempus · Layaway for anything on Robinhood Chain">
+<meta property="og:description" content="Layaway for tokens and NFTs on Robinhood Chain. A deposit locks the price; pay the rest over up to 180 days; walk away any time and get back everything except the deposit.">
+<meta property="og:image" content="/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0b0d">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/img/favicon-180.png">
+<link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="lbl m" id="l-seller">SELLER</div><div class="lbl m" id="l-buyer">BUYER</div><div class="lbl m" id="l-vault">TEMPUS CONTRACT</div>
+<div class="lbl m" id="l-paid">Paid 0.00 of 1.00 ETH</div><div class="lbl m" id="l-market">MARKET <b>$0</b></div><div class="lbl m goldl" id="l-locked">LOCKED · $412.80</div>
+<div class="lbl gapl" id="l-gap"><div class="s">−$173.40</div><div class="m">below the market price</div></div><div class="lbl m redl" id="l-down">IF THE PRICE FALLS · WALK AWAY, LOSE ONLY THE DEPOSIT</div>
+<div class="wrap">
+<!--HEADER-->
+<section class="ch hero"><div class="hin">
+<h1>Layaway for tokens and NFTs on Robinhood Chain.</h1>
+<p class="lead">Pay a deposit to lock the price of any token or NFT, then pay the rest over up to 180 days. The contract holds the item until you finish. If you stop paying, you get back everything except the deposit.</p>
+<div class="row"><a href="#listings" class="btn b1">Browse what's listed</a><a href="/list" class="btn b2">List an item</a></div>
+<ul class="facts"><li><b>5–50%</b> deposit</li><li><b>Up to 180 days</b> to pay</li><li><b>Automatic</b> refunds</li><li><b>No sign-up</b>, just a wallet</li></ul>
+</div><div class="cue m">Scroll to see how a layaway works ↓</div></section>
+<section class="ch r"><div class="pn"><div class="kk m">01 · Listing</div><h2>A seller lists an item.</h2><p>Any token or NFT on Robinhood Chain. The seller sets the price, the deposit (5–50%) and the time to pay it off (1–180 days).</p><p>The item moves into the Tempus contract and waits there. Until someone pays a deposit, the seller can take it back for free.</p></div></section>
+<section class="ch l"><div class="pn"><div class="kk m">02 · Deposit</div><h2>A buyer pays the deposit and the price locks.</h2><p>From that moment the price is fixed for that buyer. Nobody else can buy the item, and the seller can no longer cancel or change the price.</p><p>In this example: a 1 ETH item with a 20% deposit. The buyer puts down 0.20 ETH.</p></div></section>
+<section class="ch r"><div class="pn"><div class="kk m">03 · Payments</div><h2>The buyer pays the rest, in any amounts.</h2><p>Each payment goes into the contract, not to the seller. Pay a little each week or the rest in one go. Anyone can pay toward a layaway, so a friend can chip in.</p><p>The bar under the contract shows how much is paid.</p></div></section>
+<section class="ch l"><div class="pn"><div class="kk m">04 · The market</div><h2>The locked price stays the same if the market changes.</h2><p>If the item is worth more by the time you finish, the difference is yours. In this example the price was locked at $412.80 and the market is now at $586.20.</p><p>If the price falls instead, you can walk away. More on that below.</p></div></section>
+<section class="ch r"><div class="pn"><div class="kk m">05 · Paid off</div><h2>The last payment completes the sale.</h2><p>One transaction does everything: the item goes to the buyer and the payment goes to the seller, minus a 2% fee that goes to TEMPUS stakers.</p><p>Nobody has to approve it. The contract finishes it the moment the full price is in.</p></div></section>
+<section class="ch l"><div class="pn"><div class="kk m">06 · Walking away</div><h2>If the buyer stops paying, they get their payments back.</h2><p>If the buyer walks away, or the deadline passes, every payment after the deposit goes back to them. The seller keeps the deposit and gets the item back.</p><p>In this example the buyer paid 0.60 ETH, so 0.40 ETH comes back. After the deadline anyone can trigger the refund, so a deal can never get stuck.</p></div></section>
+<section class="ch l"><div class="pn"><div class="kk m">07 · The rules</div><h2>The rules are written into the contract.</h2><ul class="rules">
+<li>The seller can't cancel once a deposit is paid.</li>
+<li>Tempus can't move items or payments. Only the rules above can.</li>
+<li>Refunds happen automatically. If a transfer fails, the amount is kept for you to withdraw, so one bad wallet can't block anyone else.</li>
+<li>The fee is 2% and can never be set above 3%. That limit is written into the code.</li>
+<li>The owner can only change the fee, the fee wallet and which coins are accepted, pause new listings, and hand over ownership. Pausing never stops payments, refunds or withdrawals.</li>
+</ul><div class="proof"><div><b>15</b><span>contract tests, including fuzz and invariant tests that check the money always adds up</span></div><div><b><a data-contract href="#" rel="noopener">not deployed yet</a></b><span>the Tempus contract, readable on the Robinhood Chain explorer</span></div></div>
+<p class="honest">Not audited yet. Tempus is an experiment, not an investment. Only use what you can afford to lose.</p></div></section>
+<div id="listings" class="solid"><div class="sec">
+<div class="sechead"><h2>Listings</h2><div class="row" id="filters" role="group" aria-label="Filter listings"></div></div>
+<div class="stats" id="stats"></div>
+<div class="tlbox" id="timeline"><div class="empty">Loading…</div></div>
+</div></div>
+<section class="ch r"><div class="pn"><div class="kk m">Tempus</div><h2>List an item, or lock one that's listed.</h2><p>Everything stays in the contract until the deal finishes, either way.</p><div class="row"><a href="#listings" class="btn b1">Browse what's listed</a><a href="/list" class="btn b2">List an item</a></div></div></section>
+<!--FOOTER-->
+</div>
+<script type="module" src="/js/home.js"></script>
+</body>
+</html>
